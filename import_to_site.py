@@ -1,6 +1,6 @@
 """Imports the five Excel files in order, using Frappe's Data Import. See README.md.
 
-Frappe's web Data Import refuses Role Profile and Module Profile, and version 15's
+Frappe's web Data Import refuses Role Profile and Module Profile, and
 `bench data-import` cannot read .xlsx, hence this script.
 """
 import os

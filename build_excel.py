@@ -50,19 +50,25 @@ def child_rows(parents):
         for i, child in enumerate(children):
             yield (parent if i == 0 else [None] * len(parent)) + [child]
 
+def permission_types(source):
+    """version-16 added "mask"; take it only where Custom DocPerm has the column."""
+    fields = {f.fieldname for f in source.meta("Custom DocPerm").fields}
+    return [t for t in PTYPES + ["mask"] if t in fields]
+
 def docperm_rows(source, rows):
     """Custom DocPerm REPLACES a doctype's standard permissions, so those are copied in too."""
     grants = {}
     for r in rows:
         if r["type"] == "DocType":
             grants.setdefault(r["name"], {}).setdefault(f"Plan {r['plan']}", set()).update(r["access"])
+    ptypes = permission_types(source)
     out = []
     for doctype, roles in sorted(grants.items()):
         for p in source.docs["DocType", doctype].get("permissions", []):
             out.append([doctype, p["role"], p.get("permlevel", 0), p.get("if_owner", 0)]
-                       + [int(p.get(t, 0)) for t in PTYPES])
+                       + [int(p.get(t, 0)) for t in ptypes])
         for role, access in sorted(roles.items()):
-            out.append([doctype, role, 0, 0] + [int(t in access) for t in PTYPES])
+            out.append([doctype, role, 0, 0] + [int(t in access) for t in ptypes])
     return out
 
 def custom_role_docs(source, rows):
@@ -90,7 +96,7 @@ def import_files(root, source, config, rows, out):
     plans = list(config["plans"])
     names = [f"Plan {p}" for p in plans]
     save(f"{out}/1_role.xlsx", ["role_name", "desk_access"], [[n, 1] for n in names])
-    save(f"{out}/2_custom_docperm.xlsx", ["parent", "role", "permlevel", "if_owner"] + PTYPES,
+    save(f"{out}/2_custom_docperm.xlsx", ["parent", "role", "permlevel", "if_owner"] + permission_types(source),
          docperm_rows(source, rows))
     save(f"{out}/3_custom_role.xlsx", ["report", "page", "ref_doctype", "roles.role"],
          child_rows(custom_role_docs(source, rows)))

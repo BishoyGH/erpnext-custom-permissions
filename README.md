@@ -5,9 +5,10 @@ Generates Excel files that import DocType, report and page permissions for four 
 
 ## 1. Generate the files
 
-1. In `.github/workflows/excel.yml`, set `FRAPPE_BRANCH` to your version and `OPTIONAL_APPS`
-   to the optional apps your site has (`hrms`, `crm`, both, or `""`).
-2. GitHub: **Actions** > **Build import files** > latest run > **Artifacts** > `erpnext-permissions`.
+1. In `.github/workflows/excel.yml`, set `OPTIONAL_APPS` to the optional apps your site has
+   (`hrms`, `crm`, both, or `""`).
+2. GitHub: **Actions** > **Build import files** > latest run > **Artifacts**, then download
+   `erpnext-permissions-version-15` or `-version-16`, matching your site. Do not mix them.
 
 | In the download | Content |
 |---|---|
@@ -39,12 +40,13 @@ Use a fresh site, or one where permissions were never customised. Try on staging
 Each line should read like `4 of 4 Role records created`. The script stops at the first short count,
 and does nothing if the plan roles already exist.
 
-Why a script: the web Data Import refuses Role Profile and Module Profile, and version 15's
+Why a script: the web Data Import refuses Role Profile and Module Profile, and
 `bench data-import` cannot read `.xlsx`.
 
 ## 3. Assign users
 
-On each User set **Role Profile** and **Module Profile** to their `Plan ...`.
+On each User set **Role Profile** (version 16: **Role Profiles**, add one) and **Module Profile**
+to their `Plan ...`.
 Do not add standard roles such as Accounts User or System Manager.
 
 ## Changing a plan

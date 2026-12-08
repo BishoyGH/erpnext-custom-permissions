@@ -5,13 +5,16 @@ on:
 permissions:
   contents: read
 env:
-  FRAPPE_BRANCH: version-15
   # List only apps installed on your site (frappe and erpnext are always needed)
   OPTIONAL_APPS: "hrms crm"
   CRM_BRANCH: main
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [version-15, version-16]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,12 +24,12 @@ jobs:
       - name: Fetch app sources
         run: |
           for app in frappe erpnext $OPTIONAL_APPS; do
-            branch="$FRAPPE_BRANCH"
+            branch="${{ matrix.version }}"
             [ "$app" = crm ] && branch="$CRM_BRANCH"
             git clone -q --depth 1 -b "$branch" "https://github.com/frappe/$app.git" "$RUNNER_TEMP/apps/$app"
           done
       - run: python build_excel.py "$RUNNER_TEMP/apps"
       - uses: actions/upload-artifact@v4
         with:
-          name: erpnext-permissions
+          name: erpnext-permissions-${{ matrix.version }}
           path: dist/
