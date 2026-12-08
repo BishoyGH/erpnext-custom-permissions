@@ -1,0 +1,185 @@
+# Plans are cumulative and listed lowest first. Permissions only: no prices or other financial data.
+plans:
+  Essential:
+    doctypes:
+    - Account
+    - Sales Invoice
+    - Purchase Invoice
+    - Payment Entry
+    - Journal Entry
+    - Customer
+    - Supplier
+    - Item
+    - Address
+    - Contact
+    lookups:
+    - Payment Ledger Entry
+    - Company
+    - Currency
+    - Fiscal Year
+    - Cost Center
+    - Mode of Payment
+    - Bank Account
+    - UOM
+    - Item Group
+    - Brand
+    - Customer Group
+    - Territory
+    - Supplier Group
+    - Price List
+    - Warehouse
+    - Payment Terms Template
+    reports:
+    - General Ledger
+    - Trial Balance
+    - Trial Balance for Party
+    - Profit and Loss Statement
+    - Balance Sheet
+    - Accounts Receivable
+    - Accounts Payable
+    pages: []
+    modules:
+    - Accounts
+    - Selling
+    - Buying
+    - Stock
+  Advanced:
+    doctypes:
+    - Bank
+    - Bank Account
+    - Bank Transaction
+    - Bank Clearance
+    - Budget
+    - Cost Center
+    - Accounting Dimension
+    - Sales Taxes and Charges Template
+    - Purchase Taxes and Charges Template
+    - Item Tax Template
+    - Tax Category
+    - Tax Rule
+    - Employee
+    lookups: []
+    reports:
+    - Profitability Analysis
+    pages: []
+    modules:
+    - HR
+  Corporate:
+    doctypes:
+    - Sales Order
+    - Delivery Note
+    - Sales Person
+    - Price List
+    - Item Price
+    - Material Request
+    - Request for Quotation
+    - Supplier Quotation
+    - Purchase Order
+    - Purchase Receipt
+    - Subcontracting Order
+    - Subcontracting Receipt
+    - Serial and Batch Bundle
+    - Stock Entry
+    - Warehouse
+    - Stock Reconciliation
+    - Serial No
+    - Batch
+    - Item Group
+    - Item Attribute
+    - Product Bundle
+    - UOM
+    - Inventory Dimension
+    - Landed Cost Voucher
+    - Pick List
+    - Packing Slip
+    - Quality Inspection
+    - Quality Inspection Template
+    - Department
+    - Employee Group
+    lookups: []
+    reports:
+    - Sales Analytics
+    - Sales Register
+    - Item-wise Sales Register
+    - Sales Order Trends
+    - Delivery Note Trends
+    - Sales Invoice Trends
+    - Customer-wise Item Price
+    - Purchase Analytics
+    - Purchase Register
+    - Purchase Order Trends
+    - Purchase Receipt Trends
+    - Purchase Invoice Trends
+    - Supplier Quotation Comparison
+    - Procurement Tracker
+    - Stock Ledger
+    - Stock Balance
+    - Stock Projected Qty
+    - Stock Ageing
+    - Stock Analytics
+    pages:
+    - stock-balance
+    - warehouse-capacity-summary
+    - organizational-chart
+    modules:
+    - Subcontracting
+    - Quality Management
+  Premium:
+    doctypes:
+    - CRM Lead
+    - CRM Deal
+    - CRM Organization
+    - CRM Task
+    - CRM Call Log
+    - FCRM Note
+    - Quotation
+    - Branch
+    - Shift Type
+    - Shift Assignment
+    - Shift Request
+    - Timesheet
+    - Overtime Type
+    - Overtime Slip
+    - Leave Type
+    - Leave Policy
+    - Leave Allocation
+    - Leave Application
+    - Holiday List
+    - Expense Claim Type
+    - Expense Claim
+    - Employee Advance
+    lookups: []
+    reports: []
+    pages:
+    - sales-funnel
+    modules:
+    - CRM
+    - FCRM
+    - Payroll
+    - Projects
+not_sold:
+- Asset
+- Asset Category
+- BOM
+- Blanket Order
+- Job Card
+- Lead
+- Loyalty Program
+- Maintenance Schedule
+- Operation
+- Opportunity
+- POS Invoice
+- POS Profile
+- Project
+- Prospect
+- Salary Slip
+- Subscription
+- Task
+- Work Order
+- Workstation
+never_grant:
+- DocType
+- Module Def
+- Report
+- Role
+- User
